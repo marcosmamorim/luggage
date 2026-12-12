@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Luggage ID</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#17243a;background:#edf2f7}*{box-sizing:border-box}body{margin:0;padding:24px 16px}main{max-width:420px;margin:24px auto;background:white;border-radius:24px;padding:28px;box-shadow:0 12px 40px #18243a16;text-align:center}h1{font-size:25px;margin:12px 0}p{line-height:1.5}a{display:block;padding:15px;margin:12px 0;border-radius:12px;font-weight:650;text-decoration:none;background:#e9eef5;color:#17243a}a.whatsapp{background:#087d49;color:white}a.sms{background:#1d4ed8;color:white}select{font:inherit;padding:8px;border:1px solid #cbd5e1;border-radius:8px}small{color:#526179}.id{display:inline-block;background:#e9eef5;border-radius:14px;padding:5px 12px;font-size:13px}
+</style>
+</head>
+<body><main>
+<div aria-hidden="true" style="font-size:48px">🧳</div>
+<h1 id="title">Found this luggage?</h1>
+<div class="id" id="bag"></div>
+<p id="owner"></p>
+<p id="intro"></p>
+<nav id="contacts"><a id="wa" class="whatsapp">WhatsApp</a><a id="sms" class="sms">Send SMS</a><a id="call">Call owner</a><a id="email" hidden>Send email</a></nav>
+<p><small id="thanks"></small></p>
+<select id="lang" aria-label="Language"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select>
+</main>
+<script>
+const config={owner:'Luggage ID',phone:'',email:''};
+const copy={
+en:['Found this luggage?','Please contact us to help return this luggage.','Send SMS','Call owner','Send email','Thank you for your help!','Hello! I found your luggage.','Luggage'],
+pt:['Encontrou esta bagagem?','Entre em contato para nos ajudar a recuperar esta bagagem.','Enviar SMS','Ligar','Enviar e-mail','Obrigado pela ajuda!','Olá! Encontrei sua bagagem.','Bagagem'],
+es:['¿Encontró este equipaje?','Contáctenos para ayudarnos a recuperar este equipaje.','Enviar SMS','Llamar','Enviar correo','¡Gracias por su ayuda!','¡Hola! Encontré su equipaje.','Equipaje']};
+const el=id=>document.getElementById(id);
+const bag=(new URLSearchParams(location.search).get('id')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24);
+function render(lang){const t=copy[lang];document.documentElement.lang=lang;el('title').textContent=t[0];el('intro').textContent=t[1];el('owner').textContent=config.owner;el('bag').textContent=bag?t[7]+' #'+bag:t[7];el('sms').textContent=t[2];el('call').textContent=t[3];el('email').textContent=t[4];el('thanks').textContent=t[5];const message=t[6]+(bag?' ('+t[7]+' #'+bag+')':'');const digits=config.phone.replace(/\D/g,'');if(digits){el('wa').href='https://wa.me/'+digits+'?text='+encodeURIComponent(message);el('sms').href='sms:+'+digits;el('call').href='tel:+'+digits;}else{for(const id of ['wa','sms','call'])el(id).hidden=true;}if(config.email){el('email').hidden=false;el('email').href='mailto:'+config.email+'?subject='+encodeURIComponent(t[7]+' '+bag)+'&body='+encodeURIComponent(message);}}
+const lang=(navigator.language||'en').slice(0,2);el('lang').value=copy[lang]?lang:'en';el('lang').addEventListener('change',e=>render(e.target.value));render(el('lang').value);
+</script>
+</body></html>
